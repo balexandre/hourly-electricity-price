@@ -13,7 +13,6 @@ A clean, responsive web application to visualize hourly electricity prices for T
 - **Wind Forecast**: the next 10 days of wind from [Open-Meteo](https://open-meteo.com) — speed, gusts and where it blows from and to. Wind is what moves Danish prices most, so each day gets a dot: green when it's windy (power likely cheap), yellow for some wind, red when it's calm (likely pricey). A line says when the next windier days are.
 - **Push Notifications** via [ntfy](https://ntfy.sh): a warning an hour before each expensive period, plus a quiet overview of tomorrow at 15:00.
 - **On Time**: tomorrow's prices are usually on the site by 13:20, minutes after they're published.
-- **Tesla Charging**: the car's afternoon charge schedule is only switched on when the afternoon is cheaper than the night after (optional).
 - **Responsive Design**: Glassmorphism UI that looks great on all devices.
 - **Installable**: "Add to Home Screen" opens it full-screen like an app, with its own icon.
 
@@ -21,28 +20,24 @@ A clean, responsive web application to visualize hourly electricity prices for T
 
 The GitHub Action (`.github/workflows/deploy.yml`) does two jobs a day, plus a prices run on every push. [cron-job.org](https://cron-job.org) starts the daily jobs on time, and GitHub's own schedule is the backup. All times are Copenhagen:
 
-![Daily schedule: a car run at 07:00 and a prices run around 13:15, which queues tomorrow's overview for 15:00 and a warning an hour before each expensive period tomorrow](docs/schedule.svg)
+![Daily schedule: a wind run at 07:00 and a prices run around 13:15, which queues tomorrow's overview for 15:00 and a warning an hour before each expensive period tomorrow](docs/schedule.svg)
 
 ```
 Prices run, tried at 13:15, 13:45, 14:15 and 14:45; tomorrow's prices come out around 13:00
    │
-   ├─► 1. scripts/fetch-prices.mjs   fetches today + tomorrow from stromligning.dk and plans
-   │                                 when the car charges → data/prices.json
+   ├─► 1. scripts/fetch-prices.mjs   fetches today + tomorrow from stromligning.dk → data/prices.json
    │                                 (once a day: skipped when tomorrow's prices are already there)
    ├─► 1b. scripts/fetch-wind.mjs    fetches the 10-day wind forecast from Open-Meteo → data/wind.json
    │                                 (skipped when it's under 4 hours old; only the site reads it)
-   ├─► 2. scripts/tesla-charge.mjs   switches the car's afternoon charging on if it's cheaper than tonight
-   │                                 (remembers what the car was set to in data/charge.json)
-   ├─► 3. scripts/notify.mjs         hands ntfy all of tomorrow's notifications, each with its delivery time
+   ├─► 2. scripts/notify.mjs         hands ntfy all of tomorrow's notifications, each with its delivery time
    │                                 (remembers what it queued in data/notified.json)
-   ├─► 4. commits data/ back to the repo (only when something changed)
-   └─► 5. deploys the site to GitHub Pages (when the site's prices or wind aren't the latest)
+   ├─► 3. commits data/ back to the repo (only when something changed)
+   └─► 4. deploys the site to GitHub Pages (when the site's prices or wind aren't the latest)
 
-Car run at 07:00 with a second try at 09:00
+Wind run at 07:00 with a second try at 09:00
    │
    ├─► scripts/fetch-wind.mjs        refreshes the wind forecast for the morning
-   ├─► scripts/tesla-charge.mjs      switches the afternoon charging back off
-   ├─► commits data/charge.json and data/wind.json
+   ├─► commits data/wind.json
    └─► deploys the site when its wind (or prices) aren't the latest
 ```
 
@@ -61,7 +56,6 @@ Services:
 | [GitHub Actions](https://github.com/features/actions) + [Pages](https://pages.github.com) | runs the scripts, hosts the site | built in |
 | [cron-job.org](https://cron-job.org) | starts the daily runs on time | GitHub token, kept by cron-job.org ([Setup](#setup)) |
 | [ntfy](https://ntfy.sh) | push notifications to the phones | `NTFY_TOPIC` secret |
-| [Tesla Fleet API](https://developer.tesla.com) | switches the car's afternoon charging (optional) | `TESLA_*` secrets ([Tesla Charging](#tesla-charging)) |
 
 Notifications:
 
@@ -88,14 +82,6 @@ Up to 3.65 kr/kWh. Hold off on the dishwasher, laundry and dryer.
 ```
 
 Tapping the notification opens the chart.
-
-With [Tesla charging](#tesla-charging) set up, 🚙 marks the hours the car charges, both in the notifications and above the bars on the site (from the plan in `data/prices.json`). Tomorrow's overview also says whether it charges this afternoon or tonight. The car is blue so it never looks like a price warning:
-
-```
-🚙 Car charges tonight 02:00–06:00 · avg 1.80 kr (this afternoon 2.40 kr)
-
-00 🟢🟢🚙🚙🚙🚙🟢🟡🟡🟡🟡🟡
-```
 
 ## Source Data
 
@@ -128,7 +114,7 @@ const THRESHOLDS = { low: 3.5, high: 6 };
 
 1. **Secret**: in the repo, go to *Settings → Secrets and variables → Actions → New repository secret* and add `NTFY_TOPIC` with the ntfy topic name (or full topic URL). Anyone who knows the topic can read and send to it, so never commit it.
 2. **Phones**: install the ntfy app ([Android](https://play.google.com/store/apps/details?id=io.heckel.ntfy) / [iOS](https://apps.apple.com/app/ntfy/id1625396347)), tap **+** and subscribe to the same topic on `ntfy.sh`.
-3. **Test**: *Actions → Update prices & deploy → Run workflow*, and choose `tomorrow` or `reminder` to send one right away. Choose the `car` task to run the morning car switch.
+3. **Test**: *Actions → Update prices & deploy → Run workflow*, and choose `tomorrow` or `reminder` to send one right away. Choose the `wind` task to run the morning wind refresh.
 4. **On-time runs**: GitHub's schedule is often hours late, so cron-job.org starts the runs instead.
    - Create a [fine-grained GitHub token](https://github.com/settings/personal-access-tokens/new) for this repo only, with *Actions: Read and write*, and put it in `.env` as `GITHUB_DISPATCH_TOKEN`. cron-job.org keeps it, and besides starting runs it can cancel or delete runs and their logs and artifacts, and switch workflows off, but it can't read secrets or change code.
    - Create an API key at *cron-job.org → Settings → API* and put it in `.env` as `CRONJOB_ORG_API_TOKEN`.
@@ -151,62 +137,6 @@ node ./server.js                   # http://localhost:3001
 The diagram is `docs/schedule.svg`, exported from `docs/schedule.html`.
 
 The workflow commits `data/` a few times a day, so `git pull --rebase` before pushing.
-
-## Tesla Charging
-
-The car has two charge schedules: 02:00–06:00, which is always on, and 12:00–17:00, which this repo turns on and off.
-
-- The afternoon schedule is **off by default**, so the car waits for the night.
-- When tomorrow's prices are published (~13:00), `fetch-prices.mjs` compares the rest of the afternoon with tomorrow's 02:00–06:00 and writes the day's decision into `data/prices.json` as `charging`. The Tesla step, the notifications and the chart all read that one plan. If the afternoon is cheaper on average, the schedule goes **on** until 17:00.
-- The next morning's car run (07:00) switches it back off, before it would start again at 12:00.
-
-The car is only woken when the schedule actually has to change, about twice on an "afternoon" day and not at all otherwise. Tesla bills this well inside its $10 monthly free credit. The windows are set at the top of `scripts/charging.mjs`. If you change the times in the car, change them there too.
-
-Tesla only accepts signed commands from cars made since 2021, so the workflow builds Tesla's [`tesla-control`](https://github.com/teslamotors/vehicle-command) and signs them with a private key. The car trusts the matching public key, which is hosted at `https://balexandre.github.io/.well-known/appspecific/com.tesla.3p.public-key.pem` (from the `balexandre.github.io` repo).
-
-The workflow patches `tesla-control` before building it (`.github/tesla-control-schedule-id.patch`). Without the patch it ignores the schedule ID and adds a new schedule on every switch, instead of switching the existing one.
-
-### One-time setup
-
-These scripts need Node.js 20.12+.
-
-1. **Tesla app**: on [developer.tesla.com](https://developer.tesla.com), create an app with:
-   - Allowed origin `https://balexandre.github.io`
-   - Redirect URI `http://localhost:3002/callback`
-   - Scopes: vehicle information, location, commands and charging management
-   - A payment method on file
-
-   Put its `TESLA_CLIENT_ID` and `TESLA_SECRET` in `.env`.
-2. **Key**: generate a key pair into `.tesla/` (gitignored), and publish the public key at the URL above:
-   ```bash
-   mkdir -p .tesla
-   openssl ecparam -name prime256v1 -genkey -noout -out .tesla/private-key.pem
-   openssl ec -in .tesla/private-key.pem -pubout -out .tesla/com.tesla.3p.public-key.pem
-   ```
-3. **Register and sign in**:
-   ```bash
-   node scripts/tesla-setup.mjs register   # tells Tesla's EU region about the domain and key
-   node scripts/tesla-setup.mjs login      # signs in through the browser, saves .tesla/token.json
-   ```
-4. **Pair**: on the phone with the Tesla app, open `https://tesla.com/_ak/balexandre.github.io` and approve the key.
-5. **Find the schedule**: `TESLA_VIN=… node scripts/tesla-setup.mjs schedules` lists the car's schedules and their ids. Use `node scripts/tesla-setup.mjs vehicles` to get the VIN.
-6. **GitHub**: under *Settings → Secrets and variables → Actions*, add these repository secrets:
-
-   | Secret | Value |
-   | --- | --- |
-   | `TESLA_CLIENT_ID` | from the Tesla app |
-   | `TESLA_VIN` | the car's VIN |
-   | `TESLA_SCHEDULE_ID` | the afternoon schedule's id |
-   | `TESLA_PRIVATE_KEY` | contents of `.tesla/private-key.pem` |
-   | `TESLA_REFRESH_TOKEN` | `jq -r .refresh_token .tesla/token.json \| gh secret set TESLA_REFRESH_TOKEN` |
-   | `TESLA_GH_TOKEN` | a fine-grained token for this repo with *Secrets: read and write* |
-
-   Tesla refresh tokens work only once. Every time the workflow uses one, it saves the new one back into `TESLA_REFRESH_TOKEN` with `TESLA_GH_TOKEN`. Once the secret is set, don't run the scripts locally with the same token, or the two copies will fall out of step. If the workflow reports `login_required`, run `login` again and update the secret.
-
-```bash
-node scripts/tesla-charge.mjs --dry-run   # what it would do right now
-node scripts/tesla-charge.mjs on          # switch the afternoon schedule on (or off) right now
-```
 
 ## Technologies
 
