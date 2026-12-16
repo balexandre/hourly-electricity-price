@@ -15,11 +15,11 @@ const FORECAST_DAYS = 11;
 // From Oct-Nov 2026: days averaging 6+ m/s had green prices, days under 3.5 m/s mostly red.
 const THRESHOLDS = { low: 3.5, high: 6 };
 
-// Both the car run and the prices run fetch, but their retries (30 minutes apart) find it fresh and skip it.
+// Both the morning wind run and the prices run fetch, but their retries (30 minutes apart) find it fresh and skip it.
 // So the forecast is committed about twice a day, not on every try.
 const MAX_AGE_HOURS = 4;
 
-// The car and the notifications run after this, so a stuck request mustn't hold them up
+// The notifications run after this, so a stuck request mustn't hold them up
 const TIMEOUT_MS = 30_000;
 
 const OUTPUT_FILE = 'data/wind.json';

@@ -1,11 +1,10 @@
 // Fetches today's and tomorrow's hourly prices from stromligning.dk and writes data/prices.json,
-// which is what the web page, the notifier and the Tesla step read. It also holds the car's charging plan.
+// which is what the web page and the notifier read.
 //
 //   node scripts/fetch-prices.mjs           fetch, unless tomorrow's prices are already in the file
 //   node scripts/fetch-prices.mjs --force   fetch anyway
 import fs from 'node:fs';
 import { copenhagenNow, addDays } from './time.mjs';
-import { planCharging } from './charging.mjs';
 
 const API_BASE = 'https://stromligning.dk/api/prices';
 const PRODUCT_ID = 'andel_energi_timeenergi';
@@ -81,8 +80,6 @@ const data = {
 if (data.today.hours.length === 0) {
     throw new Error(`No prices returned for today (${today})`);
 }
-
-data.charging = planCharging(data, previous, now);
 
 // Leave the file alone when only the timestamp would change, so the workflow doesn't commit noise
 const withoutTimestamp = (d) => JSON.stringify({ ...d, updatedAt: null });

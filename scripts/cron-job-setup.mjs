@@ -22,8 +22,8 @@ const BRANCH = 'master';
 const JOBS = [
     // Tomorrow's prices come out around 13:00
     { title: 'Electricity prices', task: 'prices', hours: [13, 14], minutes: [15, 45] },
-    // Switches the afternoon charging back off before it would start again at 12:00
-    { title: 'Electricity car', task: 'car', hours: [7, 9], minutes: [0] }
+    // Refreshes the site's wind forecast for the morning
+    { title: 'Electricity wind', task: 'wind', hours: [7, 9], minutes: [0] }
 ];
 
 const dryRun = process.argv.includes('--dry-run');
