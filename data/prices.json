@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:15:32.993Z",
+  "updatedAt": "2026-12-26T12:15:32.621Z",
   "product": "Andel Energi TimeEnergi",
   "priceArea": "DK2",
   "unit": "DKK/kWh",
@@ -8,131 +8,6 @@
     "high": 3.2
   },
   "today": {
-    "date": "2026-12-25",
-    "hours": [
-      {
-        "hour": 0,
-        "price": 1.5812,
-        "tier": "green"
-      },
-      {
-        "hour": 1,
-        "price": 1.5373,
-        "tier": "green"
-      },
-      {
-        "hour": 2,
-        "price": 1.4729,
-        "tier": "green"
-      },
-      {
-        "hour": 3,
-        "price": 1.4274,
-        "tier": "green"
-      },
-      {
-        "hour": 4,
-        "price": 1.3998,
-        "tier": "green"
-      },
-      {
-        "hour": 5,
-        "price": 1.4184,
-        "tier": "green"
-      },
-      {
-        "hour": 6,
-        "price": 1.7305,
-        "tier": "green"
-      },
-      {
-        "hour": 7,
-        "price": 1.791,
-        "tier": "green"
-      },
-      {
-        "hour": 8,
-        "price": 1.9205,
-        "tier": "green"
-      },
-      {
-        "hour": 9,
-        "price": 2.0199,
-        "tier": "green"
-      },
-      {
-        "hour": 10,
-        "price": 2.1038,
-        "tier": "yellow"
-      },
-      {
-        "hour": 11,
-        "price": 2.1278,
-        "tier": "yellow"
-      },
-      {
-        "hour": 12,
-        "price": 2.1165,
-        "tier": "yellow"
-      },
-      {
-        "hour": 13,
-        "price": 2.1216,
-        "tier": "yellow"
-      },
-      {
-        "hour": 14,
-        "price": 2.138,
-        "tier": "yellow"
-      },
-      {
-        "hour": 15,
-        "price": 2.1496,
-        "tier": "yellow"
-      },
-      {
-        "hour": 16,
-        "price": 2.1863,
-        "tier": "yellow"
-      },
-      {
-        "hour": 17,
-        "price": 3.0529,
-        "tier": "yellow"
-      },
-      {
-        "hour": 18,
-        "price": 3.0235,
-        "tier": "yellow"
-      },
-      {
-        "hour": 19,
-        "price": 2.9957,
-        "tier": "yellow"
-      },
-      {
-        "hour": 20,
-        "price": 2.9755,
-        "tier": "yellow"
-      },
-      {
-        "hour": 21,
-        "price": 2.0727,
-        "tier": "green"
-      },
-      {
-        "hour": 22,
-        "price": 2.0889,
-        "tier": "green"
-      },
-      {
-        "hour": 23,
-        "price": 1.9793,
-        "tier": "green"
-      }
-    ]
-  },
-  "tomorrow": {
     "date": "2026-12-26",
     "hours": [
       {
@@ -253,6 +128,131 @@
       {
         "hour": 23,
         "price": 0.79,
+        "tier": "green"
+      }
+    ]
+  },
+  "tomorrow": {
+    "date": "2026-12-27",
+    "hours": [
+      {
+        "hour": 0,
+        "price": 0.4611,
+        "tier": "green"
+      },
+      {
+        "hour": 1,
+        "price": 0.4352,
+        "tier": "green"
+      },
+      {
+        "hour": 2,
+        "price": 0.4305,
+        "tier": "green"
+      },
+      {
+        "hour": 3,
+        "price": 0.3953,
+        "tier": "green"
+      },
+      {
+        "hour": 4,
+        "price": 0.4004,
+        "tier": "green"
+      },
+      {
+        "hour": 5,
+        "price": 0.4251,
+        "tier": "green"
+      },
+      {
+        "hour": 6,
+        "price": 0.6845,
+        "tier": "green"
+      },
+      {
+        "hour": 7,
+        "price": 0.7548,
+        "tier": "green"
+      },
+      {
+        "hour": 8,
+        "price": 0.8676,
+        "tier": "green"
+      },
+      {
+        "hour": 9,
+        "price": 0.9082,
+        "tier": "green"
+      },
+      {
+        "hour": 10,
+        "price": 0.9552,
+        "tier": "green"
+      },
+      {
+        "hour": 11,
+        "price": 0.9289,
+        "tier": "green"
+      },
+      {
+        "hour": 12,
+        "price": 0.9082,
+        "tier": "green"
+      },
+      {
+        "hour": 13,
+        "price": 0.9614,
+        "tier": "green"
+      },
+      {
+        "hour": 14,
+        "price": 1.2092,
+        "tier": "green"
+      },
+      {
+        "hour": 15,
+        "price": 1.3828,
+        "tier": "green"
+      },
+      {
+        "hour": 16,
+        "price": 1.4329,
+        "tier": "green"
+      },
+      {
+        "hour": 17,
+        "price": 2.3191,
+        "tier": "yellow"
+      },
+      {
+        "hour": 18,
+        "price": 2.2666,
+        "tier": "yellow"
+      },
+      {
+        "hour": 19,
+        "price": 2.19,
+        "tier": "yellow"
+      },
+      {
+        "hour": 20,
+        "price": 1.9796,
+        "tier": "green"
+      },
+      {
+        "hour": 21,
+        "price": 0.974,
+        "tier": "green"
+      },
+      {
+        "hour": 22,
+        "price": 0.9654,
+        "tier": "green"
+      },
+      {
+        "hour": 23,
+        "price": 0.766,
         "tier": "green"
       }
     ]
